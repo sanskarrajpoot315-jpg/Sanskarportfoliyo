@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-neon: #e6ff00;
+  --color-neon-soft: #d4ec00;
+  --color-obsidian: #050505;
+  --color-surface: #0e0f0c;
+  --color-surface-elevated: #141511;
+}
+
+@layer base {
+  html {
+    background-color: #050505;
+    color: #f5f5f0;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Signature reference grid backdrop (subtle dark olive-yellow grid lines) */
+.bg-designer-grid {
+  background-color: #050505;
+  background-image:
+    linear-gradient(to right, rgba(230, 255, 0, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(230, 255, 0, 0.065) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Subtle perspective dots band inspired by reference transition */
+.bg-designer-dots {
+  background-color: #050505;
+  background-image: radial-gradient(rgba(230, 255, 0, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Glass panel surface */
+.glass-panel {
+  background: rgba(16, 17, 13, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Soft neon button glow */
+.btn-neon {
+  background-color: #e6ff00;
+  color: #050505;
+  box-shadow: 0 0 0 0 rgba(230, 255, 0, 0);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease;
+}
+
+.btn-neon:hover {
+  background-color: #f0ff4d;
+  transform: translateY(-1px);
+  box-shadow: 0 0 28px rgba(230, 255, 0, 0.38);
+}
+
+.btn-neon:active {
+  transform: translateY(0);
+}
+
+/* Compositor-only smooth marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle float animation */
+@keyframes soft-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.animate-float {
+  animation: soft-float 4.5s ease-in-out infinite;
+}
+
+/* Animated scroll line */
+@keyframes scroll-line {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+  }
+  35% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  70% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0;
+  }
+}
+
+.animate-scroll-line {
+  animation: scroll-line 1.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Custom thin dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080807;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(230, 255, 0, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(230, 255, 0, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-float,
+  .animate-scroll-line {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

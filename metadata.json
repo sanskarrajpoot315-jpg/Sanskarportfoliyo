@@ -1,0 +1,6 @@
+{
+  "name": "Sanskar — Creative Designer & Thumbnail Studio",
+  "description": "Premium black and neon yellow personal portfolio for Sanskar, a Graphic Designer and YouTube Thumbnail Designer, featuring editable portfolio cards and a Live API point-and-speak image editing studio.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
