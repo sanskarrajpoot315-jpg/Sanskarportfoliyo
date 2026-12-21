@@ -8,7 +8,7 @@ import LiveEditStudio from "./components/LiveEditStudio";
 import { DEFAULT_CONTACT_LINKS, INITIAL_PORTFOLIO_ITEMS } from "./data/portfolioData";
 import type { ContactLinks, PortfolioItem } from "./types";
 
-const PORTFOLIO_STORAGE_KEY = "sanskar_portfolio_items_v1";
+const PORTFOLIO_STORAGE_KEY = "sanskar_portfolio_items_v2";
 const CONTACTS_STORAGE_KEY = "sanskar_contact_links_v1";
 
 function loadStoredItems(): PortfolioItem[] {
